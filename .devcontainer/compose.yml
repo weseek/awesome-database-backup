@@ -87,18 +87,16 @@ services:
 
   # S3 Mock for test
   minio:
+    # minio/minio tags are no longer available on Docker Hub, so use the bitnami legacy image.
+    # NOTE: The default entrypoint/command of the bitnami image is used (do not override "command").
     image: bitnamilegacy/minio:2025.2.7
     environment:
-      MINIO_ACCESS_KEY: minioadmin
-      MINIO_SECRET_KEY: minioadmin
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
       # Use virtual hosting buckets. see: https://docs.min.io/docs/minio-federation-quickstart-guide.html
       MINIO_DOMAIN: s3.minio
     volumes:
-    - minio_data:/data
-    - minio_config:/root/.minio
-    command:
-    - server
-    - /data
+    - minio_data:/bitnami/minio/data
     networks:
       test:
         ipv4_address: 172.16.2.4
@@ -146,7 +144,6 @@ volumes:
   postgres_data:
   mysql_data:
   minio_data:
-  minio_config:
   fake-gcs-server:
 
 networks:
