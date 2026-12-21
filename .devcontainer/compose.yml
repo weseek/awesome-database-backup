@@ -51,7 +51,7 @@ services:
     #   db_tool_version: 11
     # - db_type: postgresql
     #   db_tool_version: 12
-    image: postgres:17-bullseye
+    image: postgres:17-bookworm
     environment:
       POSTGRES_DB: ${DB_NAME:-test}
       POSTGRES_PASSWORD: ${DB_ADMIN_PASSWORD:-password}
