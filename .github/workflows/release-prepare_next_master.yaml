@@ -30,6 +30,9 @@ jobs:
 
         pnpm run bump-version:patch
 
+        # Update pnpm-lock.yaml for the bumped workspace versions (CI uses --frozen-lockfile)
+        pnpm install --lockfile-only
+
         git commit -am 'Bump up version'
         git push origin next-version
 
