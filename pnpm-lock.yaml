@@ -132,67 +132,67 @@ importers:
   apps/awesome-file-backup:
     dependencies:
       '@awesome-database-backup/file-backup':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../file-backup
       '@awesome-database-backup/file-restore':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../file-restore
       '@awesome-database-backup/list':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../list
       '@awesome-database-backup/prune':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../prune
 
   apps/awesome-mariadb-backup:
     dependencies:
       '@awesome-database-backup/list':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../list
       '@awesome-database-backup/mariadb-backup':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../mariadb-backup
       '@awesome-database-backup/mariadb-restore':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../mariadb-restore
       '@awesome-database-backup/prune':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../prune
 
   apps/awesome-mongodb-backup:
     dependencies:
       '@awesome-database-backup/list':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../list
       '@awesome-database-backup/mongodb-backup':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../mongodb-backup
       '@awesome-database-backup/mongodb-restore':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../mongodb-restore
       '@awesome-database-backup/prune':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../prune
 
   apps/awesome-postgresql-backup:
     dependencies:
       '@awesome-database-backup/list':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../list
       '@awesome-database-backup/postgresql-backup':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../postgresql-backup
       '@awesome-database-backup/postgresql-restore':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../postgresql-restore
       '@awesome-database-backup/prune':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../prune
 
   apps/file-backup:
     dependencies:
       '@awesome-database-backup/commands':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../../packages/commands
       browser-bunyan:
         specifier: 'catalog:'
@@ -211,13 +211,13 @@ importers:
         version: 0.9.2(@browser-bunyan/console-formatted-stream@1.8.0)(browser-bunyan@1.8.0)(bunyan@1.8.15)
     devDependencies:
       '@awesome-database-backup/file-test':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../../packages/file-test
       '@awesome-database-backup/storage-service-test':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../../packages/storage-service-test
       '@awesome-database-backup/tsconfig':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../../packages/common-tsconfig
       '@types/bunyan':
         specifier: 'catalog:'
@@ -232,7 +232,7 @@ importers:
   apps/file-restore:
     dependencies:
       '@awesome-database-backup/commands':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../../packages/commands
       browser-bunyan:
         specifier: 'catalog:'
@@ -245,13 +245,13 @@ importers:
         version: 0.9.2(@browser-bunyan/console-formatted-stream@1.8.0)(browser-bunyan@1.8.0)(bunyan@1.8.15)
     devDependencies:
       '@awesome-database-backup/file-test':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../../packages/file-test
       '@awesome-database-backup/storage-service-test':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../../packages/storage-service-test
       '@awesome-database-backup/tsconfig':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../../packages/common-tsconfig
       '@types/bunyan':
         specifier: 'catalog:'
@@ -266,7 +266,7 @@ importers:
   apps/list:
     dependencies:
       '@awesome-database-backup/commands':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../../packages/commands
       browser-bunyan:
         specifier: 'catalog:'
@@ -279,10 +279,10 @@ importers:
         version: 0.9.2(@browser-bunyan/console-formatted-stream@1.8.0)(browser-bunyan@1.8.0)(bunyan@1.8.15)
     devDependencies:
       '@awesome-database-backup/storage-service-test':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../../packages/storage-service-test
       '@awesome-database-backup/tsconfig':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../../packages/common-tsconfig
       '@types/bunyan':
         specifier: 'catalog:'
@@ -297,7 +297,7 @@ importers:
   apps/mariadb-backup:
     dependencies:
       '@awesome-database-backup/commands':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../../packages/commands
       browser-bunyan:
         specifier: 'catalog:'
@@ -313,13 +313,13 @@ importers:
         version: 0.9.2(@browser-bunyan/console-formatted-stream@1.8.0)(browser-bunyan@1.8.0)(bunyan@1.8.15)
     devDependencies:
       '@awesome-database-backup/mariadb-test':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../../packages/mariadb-test
       '@awesome-database-backup/storage-service-test':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../../packages/storage-service-test
       '@awesome-database-backup/tsconfig':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../../packages/common-tsconfig
       '@types/bunyan':
         specifier: 'catalog:'
@@ -334,7 +334,7 @@ importers:
   apps/mariadb-restore:
     dependencies:
       '@awesome-database-backup/commands':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../../packages/commands
       browser-bunyan:
         specifier: 'catalog:'
@@ -347,13 +347,13 @@ importers:
         version: 0.9.2(@browser-bunyan/console-formatted-stream@1.8.0)(browser-bunyan@1.8.0)(bunyan@1.8.15)
     devDependencies:
       '@awesome-database-backup/mariadb-test':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../../packages/mariadb-test
       '@awesome-database-backup/storage-service-test':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../../packages/storage-service-test
       '@awesome-database-backup/tsconfig':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../../packages/common-tsconfig
       '@types/bunyan':
         specifier: 'catalog:'
@@ -368,7 +368,7 @@ importers:
   apps/mongodb-backup:
     dependencies:
       '@awesome-database-backup/commands':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../../packages/commands
       browser-bunyan:
         specifier: 'catalog:'
@@ -384,13 +384,13 @@ importers:
         version: 0.9.2(@browser-bunyan/console-formatted-stream@1.8.0)(browser-bunyan@1.8.0)(bunyan@1.8.15)
     devDependencies:
       '@awesome-database-backup/mongodb-test':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../../packages/mongodb-test
       '@awesome-database-backup/storage-service-test':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../../packages/storage-service-test
       '@awesome-database-backup/tsconfig':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../../packages/common-tsconfig
       '@types/bunyan':
         specifier: 'catalog:'
@@ -405,7 +405,7 @@ importers:
   apps/mongodb-restore:
     dependencies:
       '@awesome-database-backup/commands':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../../packages/commands
       browser-bunyan:
         specifier: 'catalog:'
@@ -418,13 +418,13 @@ importers:
         version: 0.9.2(@browser-bunyan/console-formatted-stream@1.8.0)(browser-bunyan@1.8.0)(bunyan@1.8.15)
     devDependencies:
       '@awesome-database-backup/mongodb-test':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../../packages/mongodb-test
       '@awesome-database-backup/storage-service-test':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../../packages/storage-service-test
       '@awesome-database-backup/tsconfig':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../../packages/common-tsconfig
       '@types/bunyan':
         specifier: 'catalog:'
@@ -439,7 +439,7 @@ importers:
   apps/postgresql-backup:
     dependencies:
       '@awesome-database-backup/commands':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../../packages/commands
       browser-bunyan:
         specifier: 'catalog:'
@@ -455,13 +455,13 @@ importers:
         version: 0.9.2(@browser-bunyan/console-formatted-stream@1.8.0)(browser-bunyan@1.8.0)(bunyan@1.8.15)
     devDependencies:
       '@awesome-database-backup/postgresql-test':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../../packages/postgresql-test
       '@awesome-database-backup/storage-service-test':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../../packages/storage-service-test
       '@awesome-database-backup/tsconfig':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../../packages/common-tsconfig
       '@types/bunyan':
         specifier: 'catalog:'
@@ -476,7 +476,7 @@ importers:
   apps/postgresql-restore:
     dependencies:
       '@awesome-database-backup/commands':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../../packages/commands
       browser-bunyan:
         specifier: 'catalog:'
@@ -489,13 +489,13 @@ importers:
         version: 0.9.2(@browser-bunyan/console-formatted-stream@1.8.0)(browser-bunyan@1.8.0)(bunyan@1.8.15)
     devDependencies:
       '@awesome-database-backup/postgresql-test':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../../packages/postgresql-test
       '@awesome-database-backup/storage-service-test':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../../packages/storage-service-test
       '@awesome-database-backup/tsconfig':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../../packages/common-tsconfig
       '@types/bunyan':
         specifier: 'catalog:'
@@ -510,7 +510,7 @@ importers:
   apps/prune:
     dependencies:
       '@awesome-database-backup/commands':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../../packages/commands
       browser-bunyan:
         specifier: 'catalog:'
@@ -523,10 +523,10 @@ importers:
         version: 0.9.2(@browser-bunyan/console-formatted-stream@1.8.0)(browser-bunyan@1.8.0)(bunyan@1.8.15)
     devDependencies:
       '@awesome-database-backup/storage-service-test':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../../packages/storage-service-test
       '@awesome-database-backup/tsconfig':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../../packages/common-tsconfig
       '@types/bunyan':
         specifier: 'catalog:'
@@ -556,7 +556,7 @@ importers:
   packages/commands:
     dependencies:
       '@awesome-database-backup/storage-service-clients':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../storage-service-clients
       '@aws-sdk/client-s3':
         specifier: 'catalog:'
@@ -602,7 +602,7 @@ importers:
         version: 0.9.2(@browser-bunyan/console-formatted-stream@1.8.0)(browser-bunyan@1.8.0)(bunyan@1.8.15)
     devDependencies:
       '@awesome-database-backup/tsconfig':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../common-tsconfig
       '@types/bunyan':
         specifier: 'catalog:'
@@ -726,7 +726,7 @@ importers:
         version: 0.9.2(@browser-bunyan/console-formatted-stream@1.8.0)(browser-bunyan@1.8.0)(bunyan@1.8.15)
     devDependencies:
       '@awesome-database-backup/tsconfig':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../common-tsconfig
       '@types/bunyan':
         specifier: 'catalog:'
@@ -738,16 +738,16 @@ importers:
   packages/storage-service-test:
     dependencies:
       '@awesome-database-backup/file-test':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../file-test
       '@awesome-database-backup/mariadb-test':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../mariadb-test
       '@awesome-database-backup/mongodb-test':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../mongodb-test
       '@awesome-database-backup/postgresql-test':
-        specifier: ^1.0.3
+        specifier: ^1.0.4
         version: link:../postgresql-test
       uuid:
         specifier: 'catalog:'
