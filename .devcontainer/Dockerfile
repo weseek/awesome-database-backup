@@ -1,9 +1,9 @@
 # See here for image contents: https://github.com/microsoft/vscode-dev-containers/tree/v0.217.2/containers/typescript-node/.devcontainer/base.Dockerfile
 
 # You must set same Node.js version and Linux distribution as docker/Dockerfile
-# [Choice] Node.js version (use -bullseye variants on local arm64/Apple Silicon): 16, 14, 12, 16-bullseye, 14-bullseye, 12-bullseye, 16-buster, 14-buster, 12-buster
+# [Choice] Node.js version (use -bookworm variants on local arm64/Apple Silicon): 16, 14, 12, 16-bookworm, 14-bookworm, 12-bookworm
 ARG VARIANT="24"
-FROM mcr.microsoft.com/vscode/devcontainers/typescript-node:dev-${VARIANT}-bullseye
+FROM mcr.microsoft.com/vscode/devcontainers/typescript-node:dev-${VARIANT}-bookworm
 
 # [Optional] Uncomment this section to install additional OS packages.
 # RUN apt-get update && export DEBIAN_FRONTEND=noninteractive \

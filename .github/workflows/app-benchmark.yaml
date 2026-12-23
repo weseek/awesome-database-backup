@@ -44,8 +44,8 @@ jobs:
         job_summary: true            # Output results to Job Summary
 
     - uses: actions/checkout@v7
-    - uses: pnpm/action-setup@v6
-    - uses: actions/setup-node@v6
+    - uses: pnpm/action-setup@v6.1.1
+    - uses: actions/setup-node@v7
       with:
         node-version-file: package.json
         cache: "pnpm"
@@ -93,7 +93,7 @@ jobs:
       fail-fast: false
     services:
       minio:
-        # set same version as minio/minio:RELEASE.2025-02-07T23-21-09Z
+        # set same version as .devcontainer/compose.yml
         image: bitnamilegacy/minio:2025.2.7
         ports:
         - 9000:9000
@@ -113,8 +113,8 @@ jobs:
         job_summary: true            # Output results to Job Summary
 
     - uses: actions/checkout@v7
-    - uses: pnpm/action-setup@v6
-    - uses: actions/setup-node@v6
+    - uses: pnpm/action-setup@v6.1.1
+    - uses: actions/setup-node@v7
       with:
         node-version-file: package.json
         cache: "pnpm"
