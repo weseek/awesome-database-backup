@@ -8,16 +8,32 @@ on:
 
 jobs:
   release-prepare_next_master-bump-up-version:
-    if:  github.head_ref == 'master'
+    # Do nothing when the release pull request is closed without being merged
+    if: github.event.pull_request.merged == true && github.head_ref == 'master'
 
     runs-on: ubuntu-latest
 
+    permissions:
+      contents: read
+      pull-requests: write    # Used by "gh pr create"
+      id-token: write         # Used to authenticate as the GitHub App with workload federation
+
     steps:
+    # Pushes made with GITHUB_TOKEN do not trigger workflows, so the required status checks of the
+    # pull request never run. Push the branch with a GitHub App token instead.
+    # No private key is needed: the App has a workload federation policy which trusts this workflow
+    # on the "stable" branch. Update the policy when the file path, branch or trigger event changes.
+    - uses: actions/create-github-app-token@v3
+      id: app-token
+      with:
+        client-id: ${{ secrets.WORKFLOW_KICKER_APP_CLIENT_ID }}
+        permission-contents: write
     - uses: actions/checkout@v7
       with:
         fetch-depth: 0
-    - uses: pnpm/action-setup@v6
-    - uses: actions/setup-node@v6
+        token: ${{ steps.app-token.outputs.token }}    # Used by "git push"
+    - uses: pnpm/action-setup@v6.1.1
+    - uses: actions/setup-node@v7
       with:
         node-version-file: package.json
         cache: "pnpm"
@@ -29,6 +45,9 @@ jobs:
         git checkout -b next-version origin/master
 
         pnpm run bump-version:patch
+
+        # Update pnpm-lock.yaml for the bumped workspace versions (CI uses --frozen-lockfile)
+        pnpm install --lockfile-only --no-frozen-lockfile
 
         git commit -am 'Bump up version'
         git push origin next-version
