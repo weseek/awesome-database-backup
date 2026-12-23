@@ -1,6 +1,6 @@
 {
   "name": "@awesome-database-backup/awesome-database-backup",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "private": true,
   "workspaces": [
     "apps/*",
@@ -9,6 +9,7 @@
   ],
   "dependencies": {},
   "devDependencies": {
+    "@awesome-database-backup/bump-versions": "workspace:*",
     "@types/node": "^24",
     "@typescript-eslint/eslint-plugin": "^5.22.0",
     "@typescript-eslint/parser": "^5.22.0",
@@ -42,9 +43,9 @@
     "rimraf": "rimraf",
     "clean": "pnpm run rimraf **/coverage **/vitest-ctrf **/.turbo apps/*/dist packages/*/dist misc/*/dist",
     "bump-version": "bump-version",
-    "bump-version:major": "pnpm run bump-version -- -i major",
-    "bump-version:minor": "pnpm run bump-version -- -i minor",
-    "bump-version:patch": "pnpm run bump-version -- -i patch"
+    "bump-version:major": "bump-version -i major",
+    "bump-version:minor": "bump-version -i minor",
+    "bump-version:patch": "bump-version -i patch"
   },
   "engines": {
     "node": ">= 24 < 25",
