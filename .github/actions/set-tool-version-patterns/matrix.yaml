@@ -13,7 +13,7 @@
 - db_type: mongodb
   version: 100.10.0
 # awesome-postgresql-backup
-# Valid versions can be found here https://apt.postgresql.org/pub/repos/apt/dists/bullseye-pgdg/
+# Valid versions can be found here https://apt.postgresql.org/pub/repos/apt/dists/bookworm-pgdg/
 - db_type: postgresql
   version: 10
 - db_type: postgresql
