@@ -47,6 +47,7 @@ jobs:
       env:
         RELEASE_BODY: ${{ steps.consolidate-dependabot-bumps.outputs.body }}
         RELEASE_ID: ${{ steps.release-drafter.outputs.id }}
+        RELEASE_TAG_NAME: ${{ steps.release-drafter.outputs.tag_name }}
       with:
         script: |
           const releaseId = Number(process.env.RELEASE_ID);
@@ -54,10 +55,17 @@ jobs:
             throw new Error(`Invalid RELEASE_ID: ${process.env.RELEASE_ID}`);
           }
 
+          // Without "tag_name", updating a draft release replaces its tag with "untagged-xxx"
+          const tagName = process.env.RELEASE_TAG_NAME;
+          if (!tagName) {
+            throw new Error('RELEASE_TAG_NAME is empty');
+          }
+
           await github.rest.repos.updateRelease({
             owner: context.repo.owner,
             repo: context.repo.repo,
             release_id: releaseId,
+            tag_name: tagName,
             body: process.env.RELEASE_BODY ?? '',
           });
 
