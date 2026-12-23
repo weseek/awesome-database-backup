@@ -6,6 +6,9 @@ on:
   release:
     types: [published]
 
+permissions:
+  contents: read
+
 jobs:
   set-matrix:
     runs-on: ubuntu-latest
@@ -64,6 +67,7 @@ jobs:
         README_FILEPATH: ${{ steps.pkg-meta.outputs.package_path }}/README.md
 
   container-publish-slack-notification:
+    permissions: {}
     needs: container-publish
     runs-on: ubuntu-latest
     steps:
