@@ -13,9 +13,18 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+    # Pushes made with GITHUB_TOKEN do not trigger workflows, so the required status checks of the
+    # pull request never run. Push the branch with a GitHub App token instead.
+    - uses: actions/create-github-app-token@v3
+      id: app-token
+      with:
+        client-id: ${{ secrets.WORKFLOW_KICKER_APP_CLIENT_ID }}
+        private-key: ${{ secrets.WORKFLOW_KICKER_APP_PRIVATE_KEY }}
+        permission-contents: write
     - uses: actions/checkout@v7
       with:
         fetch-depth: 0
+        token: ${{ steps.app-token.outputs.token }}    # Used by "git push"
     - uses: pnpm/action-setup@v6.0.10
     - uses: actions/setup-node@v7
       with:
