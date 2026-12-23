@@ -1,6 +1,6 @@
 {
   "name": "@awesome-database-backup/commands",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "commands of awesome-database-backup",
   "author": "Ryu Sato <ryu@weseek.co.jp>",
   "license": "MIT",
@@ -26,7 +26,7 @@
     "lint:fix": "eslint src --ext .ts --fix"
   },
   "dependencies": {
-    "@awesome-database-backup/storage-service-clients": "^1.0.4",
+    "@awesome-database-backup/storage-service-clients": "^1.0.5",
     "@aws-sdk/client-s3": "catalog:",
     "@google-cloud/storage": "catalog:",
     "axios": "catalog:",
@@ -43,7 +43,7 @@
     "universal-bunyan": "catalog:"
   },
   "devDependencies": {
-    "@awesome-database-backup/tsconfig": "^1.0.4",
+    "@awesome-database-backup/tsconfig": "^1.0.5",
     "@types/bunyan": "catalog:",
     "cross-env": "catalog:"
   },
