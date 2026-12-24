@@ -247,7 +247,7 @@ metadata:
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: file-backup-job
+  name: mongodb-backup-job
   namespace: default
 spec:
   schedule: "0 2 * * *"  # Run at 2 AM every day
@@ -275,7 +275,7 @@ spec:
               mountPath: /var/run/secrets/gcloud/config
           containers:
           - name: backup
-            image: weseek/awesome-file-backup
+            image: weseek/awesome-mongodb-backup
             env:
             - name: TARGET_BUCKET_URL
               value: gs://my-bucket/backups/
@@ -284,7 +284,7 @@ spec:
             - name: GOOGLE_APPLICATION_CREDENTIALS
               value: /var/run/secrets/gcloud/config/federation.json
             - name: BACKUP_TOOL_OPTIONS
-              value: -v /data
+              value: --uri mongodb://mongo:27017/mydb
             volumeMounts:
               - name: token-volume
                 mountPath: /var/run/secrets/tokens

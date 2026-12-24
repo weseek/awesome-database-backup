@@ -36,7 +36,7 @@ docker run --rm \
   -e AWS_REGION=us-east-1 \
   -e AWS_ACCESS_KEY_ID=your-access-key \
   -e AWS_SECRET_ACCESS_KEY=your-secret-key \
-  -e BACKUP_TOOL_OPTIONS="--host postgres --username postgres --dbname mydb" \
+  -e BACKUP_TOOL_OPTIONS="--host postgres --username postgres" \
   -e PGPASSWORD=password \
   weseek/awesome-postgresql-backup backup
 
@@ -134,7 +134,7 @@ You can authenticate with Google Cloud Storage using one of the following method
 | `GCP_SERVICE_ACCOUNT_KEY_JSON_PATH` | JSON file path to your GCP Service Account Key |
 | `GCP_CLIENT_EMAIL` | GCP Client Email |
 | `GCP_PRIVATE_KEY` | GCP Private Key |
-| `BACKUP_TOOL_OPTIONS` | Options to pass to pg_dumpall command (e.g., "--host postgres --username postgres --dbname mydb") |
+| `BACKUP_TOOL_OPTIONS` | Options to pass to pg_dumpall command (e.g., "--host postgres --username postgres") |
 | `RESTORE_TOOL_OPTIONS` | Options to pass to psql command (e.g., "--host postgres --username postgres --dbname mydb") |
 | `PGPASSWORD` | PostgreSQL password (alternative to specifying password in BACKUP/RESTORE_TOOL_OPTIONS) |
 | `BACKUPFILE_PREFIX` | Prefix of backup file (default: "backup") |
@@ -144,7 +144,9 @@ You can authenticate with Google Cloud Storage using one of the following method
 | `SAVE_WITH_TEMPFILE` | Set to "true" to save backup file with temporary file name before processing it |
 | `TZ` | Timezone for timestamps (default: UTC) |
 
-> **Important:** The value of `BACKUP_TOOL_OPTIONS` and `RESTORE_TOOL_OPTIONS` is currently interpreted by a shell. Wrap an argument which contains characters such as `&`, `;`, `|` or `$` (for example `--password='pa&ss'`) in single quotes inside the value.
+> **Important:** The value of `BACKUP_TOOL_OPTIONS` and `RESTORE_TOOL_OPTIONS` is currently interpreted by a shell. Wrap an argument which contains characters such as `&`, `;`, `|` or `$` (for example `--dbname 'postgresql://...?sslmode=prefer&connect_timeout=10'`) in single quotes inside the value.
+>
+> Earlier versions of this document passed `--dbname mydb` in `BACKUP_TOOL_OPTIONS`. `pg_dumpall` rejects it, and the backup can be empty even though the command succeeds. Check the size of your backup files and try restoring one.
 
 #### Docker Compose Example
 
@@ -168,7 +170,7 @@ services:
       - AWS_REGION=us-east-1
       - AWS_ACCESS_KEY_ID=your-access-key
       - AWS_SECRET_ACCESS_KEY=your-secret-key
-      - BACKUP_TOOL_OPTIONS=--host postgres --username postgres --dbname mydb
+      - BACKUP_TOOL_OPTIONS=--host postgres --username postgres
       - PGPASSWORD=password
       - TZ=Asia/Tokyo
     depends_on:
@@ -215,7 +217,9 @@ spec:
             - name: AWS_WEB_IDENTITY_TOKEN_FILE
               value: "/var/run/secrets/tokens/aws-token"
             - name: BACKUP_TOOL_OPTIONS
-              value: --host postgres --username postgres --dbname mydb
+              value: --host postgres --username postgres
+            - name: PGPASSWORD
+              value: password
             volumeMounts:
             - name: token-volume
               mountPath: /var/run/secrets/tokens
@@ -247,7 +251,7 @@ metadata:
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: file-backup-job
+  name: postgresql-backup-job
   namespace: default
 spec:
   schedule: "0 2 * * *"  # Run at 2 AM every day
@@ -275,7 +279,7 @@ spec:
               mountPath: /var/run/secrets/gcloud/config
           containers:
           - name: backup
-            image: weseek/awesome-file-backup
+            image: weseek/awesome-postgresql-backup
             env:
             - name: TARGET_BUCKET_URL
               value: gs://my-bucket/backups/
@@ -284,7 +288,9 @@ spec:
             - name: GOOGLE_APPLICATION_CREDENTIALS
               value: /var/run/secrets/gcloud/config/federation.json
             - name: BACKUP_TOOL_OPTIONS
-              value: -v /data
+              value: --host postgres --username postgres
+            - name: PGPASSWORD
+              value: password
             volumeMounts:
               - name: token-volume
                 mountPath: /var/run/secrets/tokens

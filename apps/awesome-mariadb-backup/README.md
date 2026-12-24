@@ -134,8 +134,8 @@ You can authenticate with Google Cloud Storage using one of the following method
 | `GCP_SERVICE_ACCOUNT_KEY_JSON_PATH` | JSON file path to your GCP Service Account Key |
 | `GCP_CLIENT_EMAIL` | GCP Client Email |
 | `GCP_PRIVATE_KEY` | GCP Private Key |
-| `BACKUP_TOOL_OPTIONS` | Options to pass to mysqldump command (e.g., "--host mariadb --user root --all-databases") |
-| `RESTORE_TOOL_OPTIONS` | Options to pass to mysql command (e.g., "--host mariadb --user root --one-database database_name") |
+| `BACKUP_TOOL_OPTIONS` | Options to pass to mariadb-dump command (e.g., "--host mariadb --user root --all-databases") |
+| `RESTORE_TOOL_OPTIONS` | Options to pass to mariadb command (e.g., "--host mariadb --user root --one-database database_name") |
 | `MYSQL_PWD` | MariaDB password (alternative to specifying password in BACKUP/RESTORE_TOOL_OPTIONS) |
 | `BACKUPFILE_PREFIX` | Prefix of backup file (default: "backup") |
 | `CRON_EXPRESSION` | Cron expression for scheduled backups (e.g., "0 4 * * *" for daily at 4:00 AM) |
@@ -215,6 +215,8 @@ spec:
               value: "/var/run/secrets/tokens/aws-token"
             - name: BACKUP_TOOL_OPTIONS
               value: --host mariadb --user root --all-databases
+            - name: MYSQL_PWD
+              value: password
             volumeMounts:
             - name: token-volume
               mountPath: /var/run/secrets/tokens
@@ -246,7 +248,7 @@ metadata:
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: file-backup-job
+  name: mariadb-backup-job
   namespace: default
 spec:
   schedule: "0 2 * * *"  # Run at 2 AM every day
@@ -274,7 +276,7 @@ spec:
               mountPath: /var/run/secrets/gcloud/config
           containers:
           - name: backup
-            image: weseek/awesome-file-backup
+            image: weseek/awesome-mariadb-backup
             env:
             - name: TARGET_BUCKET_URL
               value: gs://my-bucket/backups/
@@ -283,7 +285,9 @@ spec:
             - name: GOOGLE_APPLICATION_CREDENTIALS
               value: /var/run/secrets/gcloud/config/federation.json
             - name: BACKUP_TOOL_OPTIONS
-              value: -v /data
+              value: --host mariadb --user root --all-databases
+            - name: MYSQL_PWD
+              value: password
             volumeMounts:
               - name: token-volume
                 mountPath: /var/run/secrets/tokens

@@ -34,7 +34,7 @@ TIPS:
   You can omit entering the DB password by setting it as an environment variable like this: `export PGPASSWORD="password"      
 
 NOTICE:
-  You can pass PostgreSQL options by set "--restore-tool-options". (ex. "--host db.example.com --username postgres")
+  You can pass PostgreSQL options by set "--backup-tool-options". (ex. "--host db.example.com --username postgres")
 ```
 
 ## Authentication
