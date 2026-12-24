@@ -144,11 +144,11 @@ From weseek/mongodb-awesome-backup...
 | Environment | Value |
 | ----------------------------- | --- |
 | `TARGET_BUCKET_URL` | s3://some-bucket-name/backup-20220611170158.gz |
-| `MONGODB_URI` | mongodb+srv://root:password@mongo/db?ssl=false&authSource=admin |
+| `MONGODB_URI` | mongodb://root:password@mongo/db?ssl=false&authSource=admin |
 
 To awesome-mongodb-backup...
 
 | Environment | Value |
 | ----------------------------- | --- |
 | `TARGET_BUCKET_URL` | s3://some-bucket-name/backup-20220611170158.gz |
-| `RESTORE_TOOL_OPTIONS` | --uri 'mongodb+srv://root:password@mongo/db?ssl=false&authSource=admin' |
+| `RESTORE_TOOL_OPTIONS` | --uri 'mongodb://root:password@mongo/db?ssl=false&authSource=admin' |

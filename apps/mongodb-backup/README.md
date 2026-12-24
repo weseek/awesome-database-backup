@@ -129,7 +129,7 @@ From weseek/mongodb-awesome-backup...
 | Environment | Value |
 | ----------------------------- | --- |
 | `TARGET_BUCKET_URL` | s3://some-bucket-name/ |
-| `MONGODB_URI` | mongodb+srv://root:password@mongo/db?readPreference=secondary&ssl=false&authSource=admin |
+| `MONGODB_URI` | mongodb://root:password@mongo/db?readPreference=secondary&ssl=false&authSource=admin |
 | `CRONMODE` | true |
 | `CRON_EXPRESSION` | "0 4 * * *" |
 
@@ -138,5 +138,5 @@ To awesome-mongodb-backup...
 | Environment | Value |
 | ----------------------------- | --- |
 | `TARGET_BUCKET_URL` | s3://some-bucket-name/ |
-| `BACKUP_TOOL_OPTIONS` | --uri 'mongodb+srv://root:password@mongo/db?readPreference=secondary&ssl=false&authSource=admin' |
+| `BACKUP_TOOL_OPTIONS` | --uri 'mongodb://root:password@mongo/db?readPreference=secondary&ssl=false&authSource=admin' |
 | `CRON_EXPRESSION` | "0 4 * * *" |

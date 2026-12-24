@@ -36,7 +36,7 @@ docker run --rm \
   -e AWS_REGION=us-east-1 \
   -e AWS_ACCESS_KEY_ID=your-access-key \
   -e AWS_SECRET_ACCESS_KEY=your-secret-key \
-  -e BACKUP_TOOL_OPTIONS="--uri 'mongodb+srv://root:password@mongo/db?readPreference=secondary&ssl=false&authSource=admin'" \
+  -e BACKUP_TOOL_OPTIONS="--uri 'mongodb://root:password@mongo/db?readPreference=secondary&ssl=false&authSource=admin'" \
   weseek/awesome-mongodb-backup backup
 
 # Restore from backup
@@ -46,7 +46,7 @@ docker run --rm \
   -e AWS_ACCESS_KEY_ID=your-access-key \
   -e AWS_SECRET_ACCESS_KEY=your-secret-key \
   -e MONGODB_ARCHIVE_FORMAT=true \
-  -e RESTORE_TOOL_OPTIONS="--uri 'mongodb+srv://root:password@mongo/db?ssl=false&authSource=admin'" \
+  -e RESTORE_TOOL_OPTIONS="--uri 'mongodb://root:password@mongo/db?ssl=false&authSource=admin'" \
   weseek/awesome-mongodb-backup restore
 
 # List backup files
@@ -133,8 +133,8 @@ You can authenticate with Google Cloud Storage using one of the following method
 | `GCP_SERVICE_ACCOUNT_KEY_JSON_PATH` | JSON file path to your GCP Service Account Key |
 | `GCP_CLIENT_EMAIL` | GCP Client Email |
 | `GCP_PRIVATE_KEY` | GCP Private Key |
-| `BACKUP_TOOL_OPTIONS` | Options to pass to mongodump command (e.g., "--uri 'mongodb+srv://root:password@mongo/db'") |
-| `RESTORE_TOOL_OPTIONS` | Options to pass to mongorestore command (e.g., "--uri 'mongodb+srv://root:password@mongo/db'") |
+| `BACKUP_TOOL_OPTIONS` | Options to pass to mongodump command (e.g., "--uri 'mongodb://root:password@mongo/db?authSource=admin'") |
+| `RESTORE_TOOL_OPTIONS` | Options to pass to mongorestore command (e.g., "--uri 'mongodb://root:password@mongo/db?authSource=admin'") |
 | `MONGODB_ARCHIVE_FORMAT` | Set to "true" to restore a backup in MongoDB archive format, which is what `backup` creates |
 | `BACKUPFILE_PREFIX` | Prefix of backup file (default: "backup") |
 | `CRON_EXPRESSION` | Cron expression for scheduled backups (e.g., "0 4 * * *" for daily at 4:00 AM) |
