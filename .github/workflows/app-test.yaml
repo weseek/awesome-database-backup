@@ -12,9 +12,8 @@ permissions:
 
 jobs:
   app-test:
-    permissions:
       contents: read
-      actions: read          # Used by octocov to get the previous report
+      actions: write         # Used by octocov to replace the previous report
       pull-requests: write   # Used by octocov to report coverage
     runs-on: ubuntu-latest
     steps:
