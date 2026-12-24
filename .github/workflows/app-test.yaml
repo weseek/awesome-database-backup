@@ -12,6 +12,7 @@ permissions:
 
 jobs:
   app-test:
+    permissions:
       contents: read
       actions: write         # Used by octocov to replace the previous report
       pull-requests: write   # Used by octocov to report coverage
