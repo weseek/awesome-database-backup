@@ -27,7 +27,7 @@ See "README.md" for each command or run command with "--help" option.
 
 ### With Docker Image
 
-Backed up file names will be time-stamped. (ex. `backup-20220611170158.gz`)
+Backed up file names will be time-stamped. (ex. `backup-20220611170158.bz2`)
 
 ```bash
 # Run PostgreSQL backup
@@ -42,7 +42,7 @@ docker run --rm \
 
 # Restore from backup
 docker run --rm \
-  -e TARGET_BUCKET_URL=s3://my-bucket/backups/backup-20220611170158.gz \
+  -e TARGET_BUCKET_URL=s3://my-bucket/backups/backup-20220611170158.bz2 \
   -e AWS_REGION=us-east-1 \
   -e AWS_ACCESS_KEY_ID=your-access-key \
   -e AWS_SECRET_ACCESS_KEY=your-secret-key \
@@ -135,7 +135,7 @@ You can authenticate with Google Cloud Storage using one of the following method
 | `GCP_CLIENT_EMAIL` | GCP Client Email |
 | `GCP_PRIVATE_KEY` | GCP Private Key |
 | `BACKUP_TOOL_OPTIONS` | Options to pass to pg_dumpall command (e.g., "--host postgres --username postgres --dbname mydb") |
-| `RESTORE_TOOL_OPTIONS` | Options to pass to pg_restore command (e.g., "--host postgres --username postgres --dbname mydb") |
+| `RESTORE_TOOL_OPTIONS` | Options to pass to psql command (e.g., "--host postgres --username postgres --dbname mydb") |
 | `PGPASSWORD` | PostgreSQL password (alternative to specifying password in BACKUP/RESTORE_TOOL_OPTIONS) |
 | `BACKUPFILE_PREFIX` | Prefix of backup file (default: "backup") |
 | `CRON_EXPRESSION` | Cron expression for scheduled backups (e.g., "0 4 * * *" for daily at 4:00 AM) |

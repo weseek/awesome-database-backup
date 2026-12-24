@@ -27,7 +27,7 @@ See "README.md" for each command or run command with "--help" option.
 
 ### With Docker Image
 
-Backed up file names will be time-stamped. (ex. `backup-20220611170158.gz`)
+Backed up file names will be time-stamped. (ex. `backup-20220611170158.zst`)
 
 ```bash
 # Run MongoDB backup
@@ -41,10 +41,11 @@ docker run --rm \
 
 # Restore from backup
 docker run --rm \
-  -e TARGET_BUCKET_URL=s3://my-bucket/backups/backup-20220611170158.gz \
+  -e TARGET_BUCKET_URL=s3://my-bucket/backups/backup-20220611170158.zst \
   -e AWS_REGION=us-east-1 \
   -e AWS_ACCESS_KEY_ID=your-access-key \
   -e AWS_SECRET_ACCESS_KEY=your-secret-key \
+  -e MONGODB_ARCHIVE_FORMAT=true \
   -e RESTORE_TOOL_OPTIONS="--uri 'mongodb+srv://root:password@mongo/db?ssl=false&authSource=admin'" \
   weseek/awesome-mongodb-backup restore
 
@@ -134,6 +135,7 @@ You can authenticate with Google Cloud Storage using one of the following method
 | `GCP_PRIVATE_KEY` | GCP Private Key |
 | `BACKUP_TOOL_OPTIONS` | Options to pass to mongodump command (e.g., "--uri 'mongodb+srv://root:password@mongo/db'") |
 | `RESTORE_TOOL_OPTIONS` | Options to pass to mongorestore command (e.g., "--uri 'mongodb+srv://root:password@mongo/db'") |
+| `MONGODB_ARCHIVE_FORMAT` | Set to "true" to restore a backup in MongoDB archive format, which is what `backup` creates |
 | `BACKUPFILE_PREFIX` | Prefix of backup file (default: "backup") |
 | `CRON_EXPRESSION` | Cron expression for scheduled backups (e.g., "0 4 * * *" for daily at 4:00 AM) |
 | `HEALTHCHECKS_URL` | URL that gets called after a successful backup (e.g., https://healthchecks.io) |
@@ -167,7 +169,7 @@ services:
       - AWS_REGION=us-east-1
       - AWS_ACCESS_KEY_ID=your-access-key
       - AWS_SECRET_ACCESS_KEY=your-secret-key
-      - BACKUP_TOOL_OPTIONS=--uri 'mongodb+srv://root:password@mongodb/mydb?readPreference=secondary&ssl=false&authSource=admin'
+      - BACKUP_TOOL_OPTIONS=--uri 'mongodb://root:password@mongodb/mydb?readPreference=secondary&ssl=false&authSource=admin'
       - TZ=Asia/Tokyo
     depends_on:
       - mongodb
