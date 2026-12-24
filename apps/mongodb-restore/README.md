@@ -130,10 +130,12 @@ If you use weseek/mongodb-awesome-backup with docker image, note that the defaul
 
 You can set the `TZ` environment variable to change timezone. (see. https://en.wikipedia.org/wiki/List_of_tz_database_time_zones)
 
-### Set proper `BACKUP_TOOL_OPTIONS`
+### Set proper `RESTORE_TOOL_OPTIONS`
 
-awesome-mongodb-backup specifies all the information needed to dump the database data,
-including the information to connect to the database, in `BACKUP_TOOL_OPTIONS`.
+awesome-mongodb-backup specifies all the information needed to restore the database data,
+including the information to connect to the database, in `RESTORE_TOOL_OPTIONS`.
+
+> **Important:** The value of `RESTORE_TOOL_OPTIONS` is currently interpreted by a shell. Wrap an argument which contains characters such as `&`, `;`, `|` or `$` (for example `--uri 'mongodb://...?a=1&b=2'`) in single quotes inside the value.
 
 Below is an example of migration.
 
@@ -149,4 +151,4 @@ To awesome-mongodb-backup...
 | Environment | Value |
 | ----------------------------- | --- |
 | `TARGET_BUCKET_URL` | s3://some-bucket-name/backup-20220611170158.gz |
-| `BACKUP_TOOL_OPTIONS` | mongodb+srv://root:password@mongo/db?ssl=false&authSource=admin |
+| `RESTORE_TOOL_OPTIONS` | --uri 'mongodb+srv://root:password@mongo/db?ssl=false&authSource=admin' |

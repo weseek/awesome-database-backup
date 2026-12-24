@@ -118,6 +118,10 @@ You can set the `TZ` environment variable to change timezone. (see. https://en.w
 awesome-mongodb-backup specifies all the information needed to dump the database data,
 including the information to connect to the database, in `BACKUP_TOOL_OPTIONS`.
 
+> **Important:** The value of `BACKUP_TOOL_OPTIONS` is currently interpreted by a shell. Wrap an argument which contains characters such as `&`, `;`, `|` or `$` (for example `--uri 'mongodb://...?a=1&b=2'`) in single quotes inside the value.
+>
+> Earlier versions of this document showed connection strings without quotes. With such a value, the connection string is cut at the first `&`, and a backup can be empty or broken even though the command succeeds. Check the size of your backup files and try restoring one.
+
 Below is an example of migration.
 
 From weseek/mongodb-awesome-backup...
@@ -134,5 +138,5 @@ To awesome-mongodb-backup...
 | Environment | Value |
 | ----------------------------- | --- |
 | `TARGET_BUCKET_URL` | s3://some-bucket-name/ |
-| `BACKUP_TOOL_OPTIONS` | mongodb+srv://root:password@mongo/db?readPreference=secondary&ssl=false&authSource=admin |
+| `BACKUP_TOOL_OPTIONS` | --uri 'mongodb+srv://root:password@mongo/db?readPreference=secondary&ssl=false&authSource=admin' |
 | `CRON_EXPRESSION` | "0 4 * * *" |

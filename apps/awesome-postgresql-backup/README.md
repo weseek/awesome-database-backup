@@ -139,10 +139,12 @@ You can authenticate with Google Cloud Storage using one of the following method
 | `PGPASSWORD` | PostgreSQL password (alternative to specifying password in BACKUP/RESTORE_TOOL_OPTIONS) |
 | `BACKUPFILE_PREFIX` | Prefix of backup file (default: "backup") |
 | `CRON_EXPRESSION` | Cron expression for scheduled backups (e.g., "0 4 * * *" for daily at 4:00 AM) |
-| `HEALTHCHECK_URL` | URL that gets called after a successful backup (e.g., https://healthchecks.io) |
+| `HEALTHCHECKS_URL` | URL that gets called after a successful backup (e.g., https://healthchecks.io) |
 | `GOOGLE_APPLICATION_CREDENTIALS` | Path to JSON credentials configuration file of Application Default Credentials(ADC) for your external identity |
 | `SAVE_WITH_TEMPFILE` | Set to "true" to save backup file with temporary file name before processing it |
 | `TZ` | Timezone for timestamps (default: UTC) |
+
+> **Important:** The value of `BACKUP_TOOL_OPTIONS` and `RESTORE_TOOL_OPTIONS` is currently interpreted by a shell. Wrap an argument which contains characters such as `&`, `;`, `|` or `$` (for example `--password='pa&ss'`) in single quotes inside the value.
 
 #### Docker Compose Example
 
@@ -276,7 +278,7 @@ spec:
             image: weseek/awesome-file-backup
             env:
             - name: TARGET_BUCKET_URL
-              value: gcs://my-bucket/backups/
+              value: gs://my-bucket/backups/
             - name: GCP_PROJECT_ID
               value: gcs-temp
             - name: GOOGLE_APPLICATION_CREDENTIALS
