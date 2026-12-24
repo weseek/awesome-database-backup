@@ -5,11 +5,12 @@ import { basename, join } from 'node:path';
 import {
   writeFileSync, mkdirSync,
 } from 'node:fs';
-import { exec as execOriginal } from 'node:child_process';
+import { exec as execOriginal, execFile as execFileOriginal } from 'node:child_process';
 import { promisify } from 'node:util';
 import { mongodbURI } from './config/mongodb';
 
 const exec = promisify(execOriginal);
+const execFile = promisify(execFileOriginal);
 const tar = require('tar');
 const tmp = require('tmp');
 
@@ -64,10 +65,10 @@ export async function findTestMongoDBDocuments(): Promise<Array<TestMongoDBDocum
 }
 
 export async function restoreMongoDBArchiveBackup(archivePath: string): Promise<void> {
-  await exec(
-    `set -o pipefail; zstd -d -c ${archivePath} | mongorestore --archive --uri '${mongodbURI}'`,
-    { shell: '/bin/bash' },
-  );
+  // The path is passed as an argument, not through a shell
+  const decompressedPath = join(tmp.dirSync({ unsafeCleanup: true }).name, 'backup.archive');
+  await execFile('zstd', ['-d', archivePath, '-o', decompressedPath]);
+  await execFile('mongorestore', [`--archive=${decompressedPath}`, '--uri', mongodbURI]);
 }
 
 export function createMongoDBBackup(fileName: string): string {
