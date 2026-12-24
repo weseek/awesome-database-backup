@@ -7,10 +7,16 @@ on:
 
 concurrency: ${{ github.workflow }}-${{ github.ref }}
 
+permissions:
+  contents: read
+
 jobs:
 
   # Refs: https://github.com/release-drafter/release-drafter
   release-update_draft:
+    permissions:
+      contents: write        # Used to create and update the draft release
+      pull-requests: read
     runs-on: ubuntu-latest
 
     outputs:
@@ -71,6 +77,9 @@ jobs:
 
   # Refs: https://github.com/bakunyo/git-pr-release-action
   update-release-pr:
+    permissions:
+      contents: read
+      pull-requests: write   # Used to create and update the release pull request
     needs: release-update_draft
 
     runs-on: ubuntu-latest
