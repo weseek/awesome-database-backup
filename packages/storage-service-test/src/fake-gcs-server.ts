@@ -3,7 +3,9 @@ import { createPGBackup } from '@awesome-database-backup/postgresql-test';
 import { createMongoDBBackup, createMongoDBArchiveBackup } from '@awesome-database-backup/mongodb-test';
 import { createMariaDBBackup } from '@awesome-database-backup/mariadb-test';
 import { createFileBackup } from '@awesome-database-backup/file-test';
-import { basename } from 'node:path';
+import { mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { basename, join } from 'node:path';
 import { storageConfig, testGCSBucketName } from './config/fake-gcs-server';
 
 const storage = new Storage(storageConfig);
@@ -79,4 +81,10 @@ export async function uploadFileFixtureToTestGCSBucket(fixtureName: string): Pro
 export async function listFileNamesInTestGCSBucket(): Promise<Array<string>> {
   const files = (await storage.bucket(testGCSBucketName).getFiles())[0];
   return files.map(file => file.name);
+}
+
+export async function downloadFileFromTestGCSBucket(fileName: string): Promise<string> {
+  const filePath = join(mkdtempSync(join(tmpdir(), 'test-gcs-')), basename(fileName));
+  await storage.bucket(testGCSBucketName).file(fileName).download({ destination: filePath });
+  return filePath;
 }
