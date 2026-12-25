@@ -1,22 +1,36 @@
 categories:
 - title: 'BREAKING CHANGES'
-  labels:
-  - 'type/breaking'
+  when:
+    label: 'type/breaking'
 - title: '💎 Features'
-  labels:
-  - 'type/feature'
+  when:
+    label: 'type/feature'
 - title: '🚀 Improvement'
-  labels:
-  - 'type/improvement'
+  when:
+    label: 'type/improvement'
 - title: '🐛 Bug Fixes'
-  labels:
-  - 'type/bug'
+  when:
+    label: 'type/bug'
 - title: '🧰 Maintenance'
-  labels:
-  - 'type/support'
-  - 'type/dependencies'
+  when:
+    labels:
+    - 'type/support'
+    - 'type/dependencies'
+# Only pull requests which have one of these labels are listed
+- type: 'pre-include'
+  when:
+    labels:
+    - 'type/breaking'
+    - 'type/feature'
+    - 'type/improvement'
+    - 'type/bug'
+    - 'type/support'
+    - 'type/dependencies'
+- type: 'pre-exclude'
+  when:
+    label: 'flag/exclude-from-changelog'
 category-template: '### $TITLE'
-change-template: '- $TITLE (#$NUMBER) @$AUTHOR'
+change-template: '- $CHANGE_TITLE ($CHANGE_REFERENCE) @$CHANGE_AUTHOR'
 change-title-escapes: '\<*_&' # You can add # and @ to disable mentions, and add ` to disable code blocks.
 autolabeler:
 - label: 'type/feature'
@@ -43,14 +57,5 @@ autolabeler:
   - '/^ci/i'
   - '/^docs/i'
   - '/^test/i'
-include-labels:
-- type/breaking
-- type/feature
-- type/improvement
-- type/bug
-- type/support
-- type/dependencies
-exclude-labels:
-- 'flag/exclude-from-changelog'
 template: |
   $CHANGES

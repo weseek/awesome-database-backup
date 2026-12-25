@@ -20,7 +20,10 @@ import {
   dropTestMongoDB,
   prepareTestMongoDB,
   listCollectionNamesInTestMongoDB,
+  insertTestMongoDBDocument,
+  findTestMongoDBDocuments,
   mongodbURI,
+  mongodbURIWithAmpersand,
   testMongoDBName,
 } from '@awesome-database-backup/mongodb-test';
 
@@ -100,6 +103,34 @@ describe('restore', () => {
         stderr: '',
       });
       expect(await listCollectionNamesInTestMongoDB()).toEqual(['dummy']);
+    });
+  });
+
+  describe('when the connection string contains "&" and is quoted', () => {
+    const document = { _id: 'quoting', value: 'restored' };
+    // The option string is interpreted by a shell, so the argument with "&" is quoted as the documents show
+    const commandLine = `${execRestoreCommand} \
+      --gcp-endpoint-url ${storageConfig.apiEndpoint} \
+      --gcp-project-id ${storageConfig.projectId} \
+      --gcp-client-email ${storageConfig.credentials.client_email} \
+      --gcp-private-key ${storageConfig.credentials.private_key} \
+      --mongodb-archive-format \
+      --restore-tool-options "--uri '${mongodbURIWithAmpersand}'" \
+      --target-bucket-url ${testGCSBucketURI}/${testMongoDBName}.zst`;
+
+    beforeEach(initFakeGCSServer);
+    beforeEach(cleanTestGCSBucket);
+    beforeEach(prepareTestMongoDB);
+    beforeEach(async() => {
+      await insertTestMongoDBDocument(document);
+      await uploadMongoDBArchiveFixtureToTestGCSBucket(testMongoDBName);
+    });
+    beforeEach(dropTestMongoDB);
+
+    it('restore the documents', async() => {
+      expect(await findTestMongoDBDocuments()).toEqual([]);
+      await exec(commandLine);
+      expect(await findTestMongoDBDocuments()).toEqual([document]);
     });
   });
 

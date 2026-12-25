@@ -6,6 +6,9 @@ on:
   release:
     types: [published]
 
+permissions:
+  contents: read
+
 jobs:
   set-matrix:
     runs-on: ubuntu-latest
@@ -36,7 +39,7 @@ jobs:
         db-type: ${{ matrix.db_tool.db_type }}
         db-tool-version: ${{ matrix.db_tool.version }}
         is-latest-tag: true
-    - uses: docker/login-action@v4.6.0
+    - uses: docker/login-action@v4.8.0
       with:
         username: ${{ secrets.DOCKER_REGISTRY_USERNAME }}
         password: ${{ secrets.DOCKER_REGISTRY_PASSWORD }}
@@ -64,6 +67,7 @@ jobs:
         README_FILEPATH: ${{ steps.pkg-meta.outputs.package_path }}/README.md
 
   container-publish-slack-notification:
+    permissions: {}
     needs: container-publish
     runs-on: ubuntu-latest
     steps:

@@ -134,15 +134,17 @@ You can authenticate with Google Cloud Storage using one of the following method
 | `GCP_SERVICE_ACCOUNT_KEY_JSON_PATH` | JSON file path to your GCP Service Account Key |
 | `GCP_CLIENT_EMAIL` | GCP Client Email |
 | `GCP_PRIVATE_KEY` | GCP Private Key |
-| `BACKUP_TOOL_OPTIONS` | Options to pass to mysqldump command (e.g., "--host mariadb --user root --all-databases") |
-| `RESTORE_TOOL_OPTIONS` | Options to pass to mysql command (e.g., "--host mariadb --user root --one-database database_name") |
+| `BACKUP_TOOL_OPTIONS` | Options to pass to mariadb-dump command (e.g., "--host mariadb --user root --all-databases") |
+| `RESTORE_TOOL_OPTIONS` | Options to pass to mariadb command (e.g., "--host mariadb --user root --one-database database_name") |
 | `MYSQL_PWD` | MariaDB password (alternative to specifying password in BACKUP/RESTORE_TOOL_OPTIONS) |
 | `BACKUPFILE_PREFIX` | Prefix of backup file (default: "backup") |
 | `CRON_EXPRESSION` | Cron expression for scheduled backups (e.g., "0 4 * * *" for daily at 4:00 AM) |
-| `HEALTHCHECK_URL` | URL that gets called after a successful backup (e.g., https://healthchecks.io) |
+| `HEALTHCHECKS_URL` | URL that gets called after a successful backup (e.g., https://healthchecks.io) |
 | `GOOGLE_APPLICATION_CREDENTIALS` | Path to JSON credentials configuration file of Application Default Credentials(ADC) for your external identity |
 | `SAVE_WITH_TEMPFILE` | Set to "true" to save backup file with temporary file name before processing it |
 | `TZ` | Timezone for timestamps (default: UTC) |
+
+> **Important:** The value of `BACKUP_TOOL_OPTIONS` and `RESTORE_TOOL_OPTIONS` is currently interpreted by a shell. Wrap an argument which contains characters such as `&`, `;`, `|` or `$` (for example `--password='pa&ss'`) in single quotes inside the value.
 
 #### Docker Compose Example
 
@@ -213,6 +215,8 @@ spec:
               value: "/var/run/secrets/tokens/aws-token"
             - name: BACKUP_TOOL_OPTIONS
               value: --host mariadb --user root --all-databases
+            - name: MYSQL_PWD
+              value: password
             volumeMounts:
             - name: token-volume
               mountPath: /var/run/secrets/tokens
@@ -244,7 +248,7 @@ metadata:
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: file-backup-job
+  name: mariadb-backup-job
   namespace: default
 spec:
   schedule: "0 2 * * *"  # Run at 2 AM every day
@@ -272,16 +276,18 @@ spec:
               mountPath: /var/run/secrets/gcloud/config
           containers:
           - name: backup
-            image: weseek/awesome-file-backup
+            image: weseek/awesome-mariadb-backup
             env:
             - name: TARGET_BUCKET_URL
-              value: gcs://my-bucket/backups/
+              value: gs://my-bucket/backups/
             - name: GCP_PROJECT_ID
               value: gcs-temp
             - name: GOOGLE_APPLICATION_CREDENTIALS
               value: /var/run/secrets/gcloud/config/federation.json
             - name: BACKUP_TOOL_OPTIONS
-              value: -v /data
+              value: --host mariadb --user root --all-databases
+            - name: MYSQL_PWD
+              value: password
             volumeMounts:
               - name: token-volume
                 mountPath: /var/run/secrets/tokens
