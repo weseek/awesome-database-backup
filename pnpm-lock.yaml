@@ -39,6 +39,9 @@ catalogs:
     date-fns:
       specifier: ^2.28.0
       version: 2.30.0
+    node-schedule:
+      specifier: ^2.1.0
+      version: 2.1.2
     tar:
       specifier: ^7.5.2
       version: 7.5.24
@@ -690,7 +693,7 @@ importers:
         version: 3.1194.0
       '@aws-sdk/credential-providers':
         specifier: ^3.758.0
-        version: 3.1080.0
+        version: 3.1195.0
       '@aws-sdk/lib-storage':
         specifier: ^3.777.0
         version: 3.1080.0(@aws-sdk/client-s3@3.1194.0)
@@ -784,10 +787,6 @@ packages:
     resolution: {integrity: sha512-TVgbjyb1fJoHZDoBAmW85hNcx00zxi5qXFG3wvS/2C213Q2PusCQIih7Zlub9mKE3iRtES5epxazFmp8jVeLyQ==}
     engines: {node: '>=20.0.0'}
 
-  '@aws-sdk/client-cognito-identity@3.1080.0':
-    resolution: {integrity: sha512-nah90QaXgfAPCAPHs9nOJ1uUIuEyuhhdifTNhUnmHKFk+JG5EkGByERL3zHRuTh/Wnzcnka5OrGTzk1WT9K2eQ==}
-    engines: {node: '>=20.0.0'}
-
   '@aws-sdk/client-s3@3.1194.0':
     resolution: {integrity: sha512-scABXLy7luUoFY8c7hDxul38lhfheavePbECFINiLfPQENA22aThyR8dAE5KL6P+p6XrlsO1Tu4uWRCuWsgY/Q==}
     engines: {node: '>=20.0.0'}
@@ -836,8 +835,8 @@ packages:
     resolution: {integrity: sha512-OT+4/Kf62PKslLoJJGEzpQricgaMOuXFNf65FR56i3QugNLlNHfkhDWkk1CDvN1NYCHZbYZMJusdGjxVxQKgjQ==}
     engines: {node: '>=20.0.0'}
 
-  '@aws-sdk/credential-providers@3.1080.0':
-    resolution: {integrity: sha512-cecOoU13F9O1D/P9UAEfU2I9fY1RP+RkQ0ZPjgvt8jUCFlpuv5nM1dnuEf6mY9OexlVZHIaBwN9/Xiq7wfjhPg==}
+  '@aws-sdk/credential-providers@3.1195.0':
+    resolution: {integrity: sha512-fi8g/728YqG0zWWewHrddB6Dl+ksEnzrH1dJZBD0zkD5cnCRbJ5gni0DhDrSxCs7/OiTFvB/EfKvMQf7xp9LVw==}
     engines: {node: '>=20.0.0'}
 
   '@aws-sdk/lib-storage@3.1080.0':
@@ -4884,17 +4883,6 @@ snapshots:
       - aws-crt
     optional: true
 
-  '@aws-sdk/client-cognito-identity@3.1080.0':
-    dependencies:
-      '@aws-sdk/core': 3.982.2
-      '@aws-sdk/credential-provider-node': 3.973.2
-      '@aws-sdk/types': 3.975.2
-      '@smithy/core': 3.43.3
-      '@smithy/fetch-http-handler': 5.8.1
-      '@smithy/node-http-handler': 4.14.2
-      '@smithy/types': 4.21.0
-      tslib: 2.9.1
-
   '@aws-sdk/client-s3@3.1194.0':
     dependencies:
       '@aws-sdk/checksums': 3.1003.0
@@ -5040,9 +5028,8 @@ snapshots:
       - aws-crt
     optional: true
 
-  '@aws-sdk/credential-providers@3.1080.0':
+  '@aws-sdk/credential-providers@3.1195.0':
     dependencies:
-      '@aws-sdk/client-cognito-identity': 3.1080.0
       '@aws-sdk/core': 3.982.2
       '@aws-sdk/credential-provider-cognito-identity': 3.973.2
       '@aws-sdk/credential-provider-env': 3.972.91
