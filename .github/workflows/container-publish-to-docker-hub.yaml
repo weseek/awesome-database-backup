@@ -59,7 +59,7 @@ jobs:
         tags: ${{ steps.docker-meta.outputs.tags }}
 
     - name: Update Docker hub's description
-      uses: peter-evans/dockerhub-description@v5.0.0
+      uses: peter-evans/dockerhub-description@v5.0.1
       env:
         DOCKERHUB_USERNAME: ${{ secrets.DOCKER_REGISTRY_USERNAME }}
         DOCKERHUB_PASSWORD: ${{ secrets.DOCKER_REGISTRY_PASSWORD }}
