@@ -9,8 +9,12 @@ on:
   #   types:
   #   - completed
 
+permissions: {}
+
 jobs:
   misc-remove_cache:
+    permissions:
+      actions: write
     runs-on: ubuntu-latest
 
     steps:

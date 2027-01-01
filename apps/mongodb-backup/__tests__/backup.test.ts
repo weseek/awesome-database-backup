@@ -13,10 +13,16 @@ import {
   initFakeGCSServer,
   cleanTestGCSBucket,
   listFileNamesInTestGCSBucket,
+  downloadFileFromTestGCSBucket,
 } from '@awesome-database-backup/storage-service-test';
 import {
   prepareTestMongoDB,
+  dropTestMongoDB,
+  insertTestMongoDBDocument,
+  findTestMongoDBDocuments,
+  restoreMongoDBArchiveBackup,
   mongodbURI,
+  mongodbURIWithAmpersand,
 } from '@awesome-database-backup/mongodb-test';
 
 const exec = promisify(execOriginal);
@@ -87,6 +93,39 @@ describe('backup', () => {
         });
         expect((await listFileNamesInTestS3Bucket()).length).toBe(1);
       });
+    });
+  });
+
+  describe('when the connection string contains "&" and is quoted', () => {
+    const document = { _id: 'quoting', value: 'backed up' };
+
+    beforeEach(initFakeGCSServer);
+    beforeEach(cleanTestGCSBucket);
+    beforeEach(prepareTestMongoDB);
+    beforeEach(async() => {
+      await insertTestMongoDBDocument(document);
+    });
+
+    it.each([
+      ['stream mode', ''],
+      ['tempfile mode', '--save-with-tempfile'],
+    ])('backup the documents in %s', async(_mode, modeOption) => {
+      // The option string is interpreted by a shell, so the argument with "&" is quoted as the documents show
+      const commandLine = `${execBackupCommand} \
+        --gcp-endpoint-url ${storageConfig.apiEndpoint} \
+        --gcp-project-id ${storageConfig.projectId} \
+        --gcp-client-email ${storageConfig.credentials.client_email} \
+        --gcp-private-key ${storageConfig.credentials.private_key} \
+        --backup-tool-options "--uri '${mongodbURIWithAmpersand}'" \
+        --target-bucket-url ${testGCSBucketURI}/ ${modeOption}`;
+
+      await exec(commandLine);
+
+      const fileNames = await listFileNamesInTestGCSBucket();
+      expect(fileNames.length).toBe(1);
+      await dropTestMongoDB();
+      await restoreMongoDBArchiveBackup(await downloadFileFromTestGCSBucket(fileNames[0]));
+      expect(await findTestMongoDBDocuments()).toEqual([document]);
     });
   });
 
