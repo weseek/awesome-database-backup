@@ -22,7 +22,7 @@ jobs:
       !contains( github.event.pull_request.labels.*.name, 'flag/exclude-from-changelog' )
 
     steps:
-    - uses: release-drafter/release-drafter/autolabeler@v8.0.0
+    - uses: release-drafter/release-drafter/autolabeler@v8.1.0
 
   misc-pr_to_master-check-title:
     permissions:
